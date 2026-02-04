@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aaru 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4b6e,#ff758c);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+.box{
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+    font-size:36px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:white;
+    color:#ff4b6e;
+}
+
+#no{
+    background:#ff1f4d;
+    color:white;
+    position:absolute;
+}
+
+.message{
+    font-size:22px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+    <h1>Aaru 💖</h1>
+    <p>Will you be my Valentine? 💌</p>
+
+    <button id="yes" onclick="yesClicked()">YES 💘</button>
+    <button id="no" onclick="moveNo()">NO 🙈</button>
+
+    <div class="message" id="msg"></div>
+</div>
+
+<script>
+let count = 0;
+let messages = [
+    "Really no? 😢",
+    "Think again Aaru 💕",
+    "Don’t break my heart 💔",
+    "Come on say yes 😘",
+    "Last chance 😜",
+    "You can’t escape 😆"
+];
+
+function moveNo(){
+    count++;
+    let noBtn = document.getElementById("no");
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 150);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    document.getElementById("msg").innerText =
+        messages[count % messages.length];
+}
+
+function yesClicked(){
+    document.getElementById("mainBox").innerHTML = `
+        <h1>Yayyyy Aaru 😍</h1>
+        <p>You just made me the happiest 💖</p>
+        <p>Happy Valentine’s Day 💌</p>
+        <p>I love you 🌹</p>
+    `;
+}
+</script>
+
+</body>
+</html>
